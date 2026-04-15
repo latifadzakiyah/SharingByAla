@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharing By Ala | Booklet Testimoni</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;400&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #141414 url('ppw1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            color: #fff;
+        }
+
+        /* Garis Gradasi */
+        .gradient-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #1DB954 0%, #121212 100%);
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 40px 0;
+        }
+
+        header img {
+            width: 70px;
+            margin-right: 18px;
+        }
+
+        header span {
+            font-size: 2em;
+            font-weight: 700;
+            color: #95ffba;
+        }
+
+        /* Navigasi */
+        nav {
+            padding: 0 40px;
+            margin-top: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: #1DB954;
+        }
+
+        /* Kontainer Utama */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: rgba(20, 20, 20, 0.88);
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+            padding: 32px 40px;
+        }
+
+        h2 {
+            color: #1DB954;
+            text-align: center;
+        }
+
+        h3 {
+            color: #95ffba;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            background: #1DB954;
+            color: #fff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #17a44a;
+        }
+
+        /* Kartu Testimoni */
+        .book-row {
+            display: flex;
+            gap: 22px;
+            overflow-x: auto;
+            padding-top: 20px;
+        }
+
+        .book-card {
+            background: #222;
+            border-radius: 10px;
+            min-width: 220px;
+            max-width: 220px;
+            padding-bottom: 15px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .book-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .book-title {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .book-author {
+            color: #1DB954;
+            font-size: 0.9em;
+        }
+
+        .gallery {
+            display: flex;
+            gap: 5px;
+            padding: 5px;
+            justify-content: center;
+        }
+
+        .gallery img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .book-status {
+            background: #1DB954;
+            margin: 10px auto;
+            padding: 5px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        #info-box {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: #1c1c1c;
+            border-radius: 10px;
+        }
+
+        footer {
+            background: #111;
+            color: #fff;
+            text-align: center;
+            padding: 18px 0;
+            margin-top: 60px;
+            font-size: 15px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gradient-bar"></div>
+
+    <!-- Header -->
+    <header>
+        <img src="logo.png" alt="Logo">
+        <span>Sharing By Ala</span>
+    </header>
+
+    <!-- Navigasi -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+        </ul>
+    </nav>
+
+    <!-- Konten -->
+    <div class="container">
+        <h2>Share Your Testimoni</h2>
+
+        <!-- Form -->
+        <h3>Bagikan Pengalaman Anda</h3>
+        <form id="testimonialForm">
+            <div class="form-group">
+                <input type="text" id="name" placeholder="Nama Anda" required>
+            </div>
+            <div class="form-group">
+                <textarea id="caption" rows="4" placeholder="Tulis testimoni Anda tanpa batas..." required></textarea>
+            </div>
+            <div class="form-group">
+                <input type="file" id="photos" accept="image/*" multiple>
+                <small>Maksimal 3 foto</small>
+            </div>
+            <button type="submit">Kirim Testimoni</button>
+        </form>
+
+        <!-- Daftar Testimoni -->
+        <div class="book-row" id="book-list"></div>
+        <div id="info-box"></div>
+    </div>
+
+    <footer>
+        © 2026 Sharing By Ala
+    </footer>
+
+    <script>
+        let testimonials = JSON.parse(localStorage.getItem("testimonials")) || [];
+        const bookList = document.getElementById('book-list');
+        const infoBox = document.getElementById('info-box');
+
+        function saveToLocalStorage() {
+            localStorage.setItem("testimonials", JSON.stringify(testimonials));
+        }
+
+        function renderTestimonials() {
+            bookList.innerHTML = "";
+
+            if (testimonials.length === 0) {
+                bookList.innerHTML = "<p>Belum ada testimoni.</p>";
+                return;
+            }
+
+            testimonials.forEach((item, idx) => {
+                let imagesHTML = "";
+                item.images.forEach(img => {
+                    imagesHTML += `<img src="${img}" alt="Foto Testimoni">`;
+                });
+
+                const card = document.createElement('div');
+                card.className = 'book-card';
+
+                card.innerHTML = `
+                    ${item.images[0] ? `<img src="${item.images[0]}" alt="Foto Utama">` : ''}
+                    <div class="book-title">${item.caption.substring(0, 30)}...</div>
+                    <span class="book-author">oleh ${item.name}</span>
+                    <div class="gallery">${imagesHTML}</div>
+                    <div class="book-status" onclick="likeTestimoni(${idx})">
+                        ${item.liked ? 'Disukai' : 'Suka'} (${item.likes})
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    infoBox.style.display = 'block';
+                    infoBox.innerHTML = `
+                        <b>${item.name}</b><br><br>
+                        ${item.caption}
+                    `;
+                });
+
+                bookList.appendChild(card);
+            });
+        }
+
+        function likeTestimoni(index) {
+            const item = testimonials[index];
+            item.liked = !item.liked;
+            item.likes += item.liked ? 1 : -1;
+            saveToLocalStorage();
+            renderTestimonials();
+        }
+
+        document.getElementById('testimonialForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const caption = document.getElementById('caption').value;
+            const files = document.getElementById('photos').files;
+
+            if (files.length > 3) {
+                alert("Maksimal 3 foto!");
+                return;
+            }
+
+            const images = [];
+            let loaded = 0;
+
+            if (files.length > 0) {
+                for (let i = 0; i < files.length; i++) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        images.push(event.target.result);
+                        loaded++;
+
+                        if (loaded === files.length) {
+                            saveTestimonial(name, caption, images);
+                        }
+                    };
+                    reader.readAsDataURL(files[i]);
+                }
+            } else {
+                saveTestimonial(name, caption, images);
+            }
+
+            function saveTestimonial(name, caption, images) {
+                testimonials.unshift({
+                    name,
+                    caption,
+                    images,
+                    liked: false,
+                    likes: 0
+                });
+
+                saveToLocalStorage();
+                renderTestimonials();
+                document.getElementById('testimonialForm').reset();
+                alert("Testimoni berhasil dikirim!");
+            }
+        });
+
+        renderTestimonials();
+    </script>
+</body>
+</html>
